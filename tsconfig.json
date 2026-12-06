@@ -1,14 +1,18 @@
 {
 	"compilerOptions": {
-		"target": "es6",
-		"module": "commonjs",
+		"esModuleInterop": true,
+		"target": "ES2022",
+		"module": "NodeNext",
+		"moduleResolution": "NodeNext",
 		"noImplicitAny": true,
 		"preserveConstEnums": true,
 		"declaration": true,
 		"strictNullChecks": true,
 		"strict": true,
-		"sourceMap": true
+		"sourceMap": true,
+		"types": ["node"],
+		"skipLibCheck": true
 	},
 	"include": ["src/**/*", "test/**/*"],
-	"exclude": ["node_modules"]
+	"exclude": ["node_modules", "test/types"]
 }

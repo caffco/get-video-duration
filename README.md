@@ -8,11 +8,15 @@
 [![NPM bundle size (minified)][bundle-size-image]][npm-url]
 [![Downloads][downloads-image]][downloads-url]
 
-Get the duration of video files/streams with `ffprobe`.
+Get the duration of video files/streams with [music-metadata](https://github.com/Borewit/music-metadata).
 
 # Supported platforms
 
-Currently this package only supports Linux, Windows 7+, and MacOS 10.9+. **This package does not work in the browser**, iOS or Android.
+Requires [Node.js ≥ 22](https://nodejs.org/en/about/previous-releases).
+No `ffprobe` binary is needed.
+The package uses ES modules (`"type": "module"`), and it also has a CommonJS entry point.
+TypeScript declarations are available for the two module formats.
+For browsers, use [get-audio-duration](https://github.com/caffco/get-audio-duration) with `{ durationSource: 'video' }`.
 
 # Install
 
@@ -22,8 +26,11 @@ $ npm install --save get-video-duration
 
 # Usage
 
+## ESM
+
 ```js
-const { getVideoDurationInSeconds } = require('get-video-duration')
+import { getVideoDurationInSeconds } from 'get-video-duration'
+import { createReadStream } from 'node:fs'
 
 // From a local path...
 getVideoDurationInSeconds('video.mov').then((duration) => {
@@ -39,24 +46,31 @@ getVideoDurationInSeconds(
 
 // From a readable stream...
 
-const fs = require('fs')
-const stream = fs.createReadStream('video.mov')
+const stream = createReadStream('video.mov')
 
 getVideoDurationInSeconds(stream).then((duration) => {
   console.log(duration)
 })
+```
 
-// If you need to customize the path to ffprobe...
-getVideoDurationInSeconds('video.mov', '/path/to/ffprobe').then((duration) => {
+## CommonJS
+
+```js
+const { getVideoDurationInSeconds } = require('get-video-duration')
+
+getVideoDurationInSeconds('video.mov').then((duration) => {
   console.log(duration)
 })
 ```
 
-# FAQ
+The two module formats also export `getVideoDurationInSeconds` as the default export.
+In CommonJS, use `require('get-video-duration').default`.
+The CommonJS entry point loads the ES module implementation, and the function always returns a promise.
 
-## I get a segmentation fault when trying to download a URL
-
-This is a limitation of the underlying ffprobe binary, which has glibc statically linked and that prevents DNS resolution. Install `nscd` package through your package manager to solve this issue.
+The duration is that of the first video track, or else of the file.
+A URL is read with HTTP range requests ([RFC 7233](https://datatracker.ietf.org/doc/html/rfc7233)), so only the parts of the file holding the metadata are downloaded, also when these are at the end of the file.
+If the server does not accept range requests, the file is read as a stream from the start.
+The former second argument, the path to `ffprobe`, is ignored.
 
 # License
 

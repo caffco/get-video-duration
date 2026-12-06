@@ -31,6 +31,10 @@ jobs:
         run: yarn --immutable
       - name: Run tests
         run: yarn test --coverage
+      - name: Build
+        run: yarn build
+      - name: Package entry points and TypeScript declarations
+        run: yarn test:package:dist
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v4
         with:
