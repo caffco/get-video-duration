@@ -1,0 +1,42 @@
+{
+	"$schema": "https://unpkg.com/release-it@21/schema/release-it.json",
+	"hooks": {
+		"before:init": ["yarn lint", "CI=1 yarn test", "yarn test:package"],
+		"before:git:beforeRelease": "yarn biome format --write CHANGELOG.md"
+	},
+	"git": {
+		"requireBranch": "main",
+		"commitMessage": "chore: release v${version}",
+		"tagName": "v${version}",
+		"tagAnnotation": "Release v${version}"
+	},
+	"github": {
+		"release": true,
+		"releaseName": "v${version}"
+	},
+	"npm": {
+		"publish": true
+	},
+	"plugins": {
+		"@release-it/conventional-changelog": {
+			"infile": "CHANGELOG.md",
+			"header": "# Changelog",
+			"preset": {
+				"name": "conventionalcommits",
+				"types": [
+					{ "type": "feat", "section": "Features" },
+					{ "type": "fix", "section": "Bug Fixes" },
+					{ "type": "perf", "section": "Performance Improvements" },
+					{ "type": "revert", "section": "Reverts" },
+					{ "type": "chore", "scope": "deps", "section": "Dependencies" },
+					{ "type": "docs", "effect": "hidden" },
+					{ "type": "chore", "effect": "hidden" },
+					{ "type": "refactor", "effect": "hidden" },
+					{ "type": "test", "effect": "hidden" },
+					{ "type": "build", "effect": "hidden" },
+					{ "type": "ci", "effect": "hidden" }
+				]
+			}
+		}
+	}
+}
