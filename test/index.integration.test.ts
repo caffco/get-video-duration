@@ -1,6 +1,6 @@
 import { createReadStream, createWriteStream } from "node:fs";
 import { get as getHTTP } from "node:https";
-import { resolve as resolvePath } from "node:path";
+import { fileURLToPath } from "node:url";
 import { file as tmpFile } from "tmp";
 import { describe, expect, it } from "vitest";
 
@@ -11,7 +11,17 @@ const testTextURL =
 const expectedVideoDuration = 5;
 const expectedVideoDurationThreshold = 1;
 
-import getDuration, { getVideoDurationInSeconds } from "../src";
+import getDuration, { getVideoDurationInSeconds } from "../src/index.js";
+
+const fixturePath = fileURLToPath(
+	new URL("fixtures/video.mp4", import.meta.url),
+);
+// WebM written to a pipe by FFmpeg: no duration in the header, 75 frames at 25 fps
+const webmWithoutDurationPath = fileURLToPath(
+	new URL("fixtures/piped.webm", import.meta.url),
+);
+const expectedWebmDuration = 3;
+const thisFilePath = fileURLToPath(import.meta.url);
 
 const getNewTemporalFilePath = (
 	options?: TemporalFileOptions,
@@ -35,7 +45,7 @@ const downloadURLToPath = (
 			const writeStream = createWriteStream(pathToBeWritten);
 			// Resolve on the write stream's "finish" event (all bytes flushed and
 			// closed on disk), not on the response's "end" event (bytes received
-			// from the network but possibly still buffered), so ffprobe never reads
+			// from the network but possibly still buffered), so the parser never reads
 			// a partially written file.
 			writeStream.on("finish", () => {
 				resolve(pathToBeWritten);
@@ -79,9 +89,7 @@ describe("get-video-duration", () => {
 		}, 60_000);
 
 		it("Should throw an error if not a video stream", async () => {
-			const inputFileReadStream = createReadStream(
-				resolvePath(__dirname, __filename),
-			);
+			const inputFileReadStream = createReadStream(thisFilePath);
 			const durationPromise = getDuration(inputFileReadStream);
 			await expect(durationPromise).rejects.toThrow();
 		});
@@ -109,7 +117,7 @@ describe("get-video-duration", () => {
 		}, 60_000);
 
 		it("Should throw an error if not a video file", async () => {
-			const durationPromise = getDuration(resolvePath(__dirname, __filename));
+			const durationPromise = getDuration(thisFilePath);
 			await expect(durationPromise).rejects.toThrow();
 		});
 	});
@@ -126,6 +134,30 @@ describe("get-video-duration", () => {
 		it("Should throw an error if not a video URL", async () => {
 			const durationPromise = getDuration(testTextURL);
 			await expect(durationPromise).rejects.toThrow();
+		});
+	});
+
+	describe("When the WebM header has no duration", () => {
+		it("Should return the duration of a file path", async () => {
+			const duration = await getDuration(webmWithoutDurationPath);
+			expect(duration).toBeCloseTo(expectedWebmDuration, 2);
+		});
+
+		it("Should return the duration of a readable stream", async () => {
+			const duration = await getDuration(
+				createReadStream(webmWithoutDurationPath),
+			);
+			expect(duration).toBeCloseTo(expectedWebmDuration, 2);
+		});
+	});
+
+	describe("When passing the deprecated ffprobe path", () => {
+		it("Should ignore it", async () => {
+			const duration = await getDuration(fixturePath, "/path/to/ffprobe");
+			expect(duration).toBeCloseTo(
+				expectedVideoDuration,
+				expectedVideoDurationThreshold,
+			);
 		});
 	});
 
