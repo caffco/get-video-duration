@@ -5,7 +5,7 @@
 [![Maintainability](https://api.codeclimate.com/v1/badges/d66b9477ad4f7a14b5c9/maintainability)](https://codeclimate.com/github/caffco/get-video-duration/maintainability)
 [![Test Coverage](https://codecov.io/gh/caffco/get-video-duration/graph/badge.svg?token=KJKfI5gVoC)](https://codecov.io/gh/caffco/get-video-duration)
 [![License][license-image]][license-url]
-[![NPM bundle size (minified)][bundle-size-image]][npm-url]
+[![NPM bundle size (minified)][bundle-size-image]][bundle-size-url]
 [![Downloads][downloads-image]][downloads-url]
 
 Get the duration of video files/streams with [music-metadata](https://github.com/Borewit/music-metadata).
@@ -79,6 +79,7 @@ MIT. Based on [get-video-dimensions](https://github.com/mgmtio/get-video-dimensi
 [npm-image]: https://img.shields.io/npm/v/get-video-duration.svg
 [npm-url]: https://npmjs.org/package/get-video-duration
 [bundle-size-image]: https://img.shields.io/bundlephobia/min/get-video-duration.svg
+[bundle-size-url]: https://bundlephobia.com/package/get-video-duration
 [license-image]: http://img.shields.io/npm/l/get-video-duration.svg
 [license-url]: LICENSE
 [downloads-image]: http://img.shields.io/npm/dm/get-video-duration.svg
