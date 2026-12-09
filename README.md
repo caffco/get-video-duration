@@ -29,38 +29,38 @@ $ npm install --save get-video-duration
 ## ESM
 
 ```js
-import { getVideoDurationInSeconds } from 'get-video-duration'
-import { createReadStream } from 'node:fs'
+import { getVideoDurationInSeconds } from "get-video-duration";
+import { createReadStream } from "node:fs";
 
 // From a local path...
-getVideoDurationInSeconds('video.mov').then((duration) => {
-  console.log(duration)
-})
+getVideoDurationInSeconds("video.mov").then((duration) => {
+	console.log(duration);
+});
 
 // From a URL...
 getVideoDurationInSeconds(
-  'http://clips.vorwaerts-gmbh.de/big_buck_bunny.mp4'
+	"http://clips.vorwaerts-gmbh.de/big_buck_bunny.mp4",
 ).then((duration) => {
-  console.log(duration)
-})
+	console.log(duration);
+});
 
 // From a readable stream...
 
-const stream = createReadStream('video.mov')
+const stream = createReadStream("video.mov");
 
 getVideoDurationInSeconds(stream).then((duration) => {
-  console.log(duration)
-})
+	console.log(duration);
+});
 ```
 
 ## CommonJS
 
 ```js
-const { getVideoDurationInSeconds } = require('get-video-duration')
+const { getVideoDurationInSeconds } = require("get-video-duration");
 
-getVideoDurationInSeconds('video.mov').then((duration) => {
-  console.log(duration)
-})
+getVideoDurationInSeconds("video.mov").then((duration) => {
+	console.log(duration);
+});
 ```
 
 The two module formats also export `getVideoDurationInSeconds` as the default export.
