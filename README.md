@@ -82,4 +82,4 @@ MIT. Based on [get-video-dimensions](https://github.com/mgmtio/get-video-dimensi
 [license-image]: http://img.shields.io/npm/l/get-video-duration.svg
 [license-url]: LICENSE
 [downloads-image]: http://img.shields.io/npm/dm/get-video-duration.svg
-[downloads-url]: https://npmjs.org/package/get-video-duration
+[downloads-url]: https://www.npmcharts.com/compare/get-video-duration,get-audio-duration?start=365&interval=7
