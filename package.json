@@ -4,7 +4,14 @@
 	"version": "5.0.0",
 	"author": "Lluís Ulzurrun de Asanza Sàez <me@llu.is> (http://llu.is)",
 	"license": "MIT",
-	"repository": "caffco/get-video-duration",
+	"homepage": "https://github.com/caffco/get-video-duration#readme",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/caffco/get-video-duration.git"
+	},
+	"bugs": {
+		"url": "https://github.com/caffco/get-video-duration/issues"
+	},
 	"type": "module",
 	"main": "dist/index.cjs",
 	"module": "dist/index.js",
