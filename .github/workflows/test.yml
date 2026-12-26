@@ -36,7 +36,7 @@ jobs:
       - name: Package entry points and TypeScript declarations
         run: yarn test:package:dist
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v7.1.1
+        uses: codecov/codecov-action@v7.2.0
         with:
           files: ./coverage/lcov.info
           token: ${{ secrets.CODECOV_TOKEN }}
