@@ -35,7 +35,7 @@
 		"node": ">=22"
 	},
 	"dependencies": {
-		"@tokenizer/http": "^0.10.0",
+		"@tokenizer/http": "^1.1.1",
 		"music-metadata": "^13.2.1"
 	},
 	"devDependencies": {
