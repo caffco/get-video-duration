@@ -3196,8 +3196,8 @@ __metadata:
   linkType: hard
 
 "music-metadata@npm:^13.2.1":
-  version: 13.8.0
-  resolution: "music-metadata@npm:13.8.0"
+  version: 13.9.0
+  resolution: "music-metadata@npm:13.9.0"
   dependencies:
     "@borewit/text-codec": "npm:^1.0.0"
     "@tokenizer/token": "npm:^1.0.0"
@@ -3205,7 +3205,7 @@ __metadata:
     strtok3: "npm:^10.10.1"
     token-types: "npm:^6.2.2"
     win-guid: "npm:^0.2.1"
-  checksum: 10c0/90a67551db5335fbecb4e5075f9c3f8068055ba70970d9dabf370735b7620366e3df392a598170d778f0b251609cf7fd48fcece4b789d59b58448443c466f92e
+  checksum: 10c0/081d83c1d61e060dcd52662da5bbcece46b8a37aefc2371cc20bf3e0bde9fed12ae9d5d40f4ff6b1379e88b761fe0ffd752ee2ac78814d2e70e0c23c3a9c7f82
   languageName: node
   linkType: hard
 
