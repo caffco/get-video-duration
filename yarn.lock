@@ -836,31 +836,24 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tokenizer/http@npm:^0.10.0":
-  version: 0.10.0
-  resolution: "@tokenizer/http@npm:0.10.0"
+"@tokenizer/http@npm:^1.1.1":
+  version: 1.1.1
+  resolution: "@tokenizer/http@npm:1.1.1"
   dependencies:
-    "@tokenizer/range": "npm:^0.15.0"
-    debug: "npm:^4.4.3"
-    strtok3: "npm:^10.8.0"
-  checksum: 10c0/aaa2719579a72d1c18c173095331a84950ef0537510ae3e47a6bbcec2353ffe6e4efbcf291b33f64f38e3a4ddffb4f55138946c89ef5340b8e7aff13caedf570
+    "@tokenizer/range": "npm:^1.0.1"
+    obug: "npm:^3.0.0"
+    strtok3: "npm:^10.9.0"
+  checksum: 10c0/d11b6b805c6a9bafc29568bfcdc42a1074f20ea5c6f9a0537730e3ec95fc6cc8acc8aa2e1cb9c7b0450be4be3d49974d3943e2b6a861a7fd50ff7cdc680a3a71
   languageName: node
   linkType: hard
 
-"@tokenizer/range@npm:^0.15.0":
-  version: 0.15.0
-  resolution: "@tokenizer/range@npm:0.15.0"
+"@tokenizer/range@npm:^1.0.1":
+  version: 1.0.1
+  resolution: "@tokenizer/range@npm:1.0.1"
   dependencies:
-    debug: "npm:^4.4.3"
-    strtok3: "npm:^10.6.3"
-  checksum: 10c0/a85644e2096ec23b544b18868495dfd4487697203859c35be8ac7ac0617ce10bad4b5abebc12b6b34465a5544f09300f96d3e2a09ed1b38d8b49029765312b72
-  languageName: node
-  linkType: hard
-
-"@tokenizer/token@npm:^0.3.0":
-  version: 0.3.0
-  resolution: "@tokenizer/token@npm:0.3.0"
-  checksum: 10c0/7ab9a822d4b5ff3f5bca7f7d14d46bdd8432528e028db4a52be7fbf90c7f495cc1af1324691dda2813c6af8dc4b8eb29de3107d4508165f9aa5b53e7d501f155
+    obug: "npm:^3.0.0"
+    strtok3: "npm:^10.11.0"
+  checksum: 10c0/64295efd944edbca823225c65ca5f4de0aac49a1e491412ba7e777746c1913307f140093d4a7fd89797ca6d039c4f62f8d957108424ee5b41599c6df449f93de
   languageName: node
   linkType: hard
 
@@ -1728,7 +1721,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"debug@npm:^4.3.4, debug@npm:^4.4.3":
+"debug@npm:^4.3.4":
   version: 4.4.3
   resolution: "debug@npm:4.4.3"
   dependencies:
@@ -2313,7 +2306,7 @@ __metadata:
   dependencies:
     "@biomejs/biome": "npm:^2.6.10"
     "@release-it/conventional-changelog": "npm:^12.0.2"
-    "@tokenizer/http": "npm:^0.10.0"
+    "@tokenizer/http": "npm:^1.1.1"
     "@types/node": "npm:^26.6.11"
     "@types/tmp": "npm:^0.2.6"
     "@vitest/coverage-v8": "npm:^5.1.2"
@@ -4282,12 +4275,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"strtok3@npm:^10.6.3, strtok3@npm:^10.8.0":
-  version: 10.8.0
-  resolution: "strtok3@npm:10.8.0"
+"strtok3@npm:^10.11.0, strtok3@npm:^10.9.0":
+  version: 10.11.0
+  resolution: "strtok3@npm:10.11.0"
   dependencies:
-    "@tokenizer/token": "npm:^0.3.0"
-  checksum: 10c0/a29d06bba72f96208a4ea79e1feb0e4d45d8c1796ae4f108d1d3e8f3453d56cfd4a9fc25e9624fe335b6670ef00dd2e3907121f61030b6145d59f26792e2502a
+    "@tokenizer/token": "npm:^1.0.0"
+  checksum: 10c0/749d25512ae1172cfd9e4b3d0ae5b83d067c64c06056f1e2fca54e35025debc9db69c54691397b47e0a538a623f6a1a1bfc15d5a6d1dbcb2730737bf861030a0
   languageName: node
   linkType: hard
 
