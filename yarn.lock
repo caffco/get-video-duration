@@ -837,13 +837,13 @@ __metadata:
   linkType: hard
 
 "@tokenizer/http@npm:^1.1.1":
-  version: 1.1.1
-  resolution: "@tokenizer/http@npm:1.1.1"
+  version: 1.2.0
+  resolution: "@tokenizer/http@npm:1.2.0"
   dependencies:
     "@tokenizer/range": "npm:^1.0.1"
     obug: "npm:^3.0.0"
     strtok3: "npm:^10.9.0"
-  checksum: 10c0/d11b6b805c6a9bafc29568bfcdc42a1074f20ea5c6f9a0537730e3ec95fc6cc8acc8aa2e1cb9c7b0450be4be3d49974d3943e2b6a861a7fd50ff7cdc680a3a71
+  checksum: 10c0/bb971b64112586261b72d8e50defd42b66f138eb623da2b65bc488cc0cbd128175c19cb20978fa1ee45708d303fdcc09a9e079bb900248bed426d3f5bf39298d
   languageName: node
   linkType: hard
 
@@ -3196,8 +3196,8 @@ __metadata:
   linkType: hard
 
 "music-metadata@npm:^13.2.1":
-  version: 13.9.0
-  resolution: "music-metadata@npm:13.9.0"
+  version: 13.9.1
+  resolution: "music-metadata@npm:13.9.1"
   dependencies:
     "@borewit/text-codec": "npm:^1.0.0"
     "@tokenizer/token": "npm:^1.0.0"
@@ -3205,7 +3205,7 @@ __metadata:
     strtok3: "npm:^10.10.1"
     token-types: "npm:^6.2.2"
     win-guid: "npm:^0.2.1"
-  checksum: 10c0/081d83c1d61e060dcd52662da5bbcece46b8a37aefc2371cc20bf3e0bde9fed12ae9d5d40f4ff6b1379e88b761fe0ffd752ee2ac78814d2e70e0c23c3a9c7f82
+  checksum: 10c0/495989c68b94ad84134d5342f3ae241afa6a0acea6892f40b777ddce12678f6345ee539135378991c79ab5858a327078463e8bda2e4ea57cb081f489ae59501e
   languageName: node
   linkType: hard
 
